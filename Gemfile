@@ -2,6 +2,10 @@ source "https://rubygems.org"
 
 gemspec
 
+gem "httparty", "~> 0.21"
+gem "clipboard", "~> 1.3"
+gem "colorize", "~> 1.1"
+
 group :development do
   is_unix = RUBY_PLATFORM =~ /(aix|darwin|linux|(net|free|open)bsd|cygwin|solaris|irix|hpux)/i
   is_truffleruby = RUBY_DESCRIPTION =~ /truffleruby/

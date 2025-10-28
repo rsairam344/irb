@@ -1,0 +1,64 @@
+#!/usr/bin/env ruby
+
+require 'bundler/setup'
+require_relative '../lib/grammar_agent'
+require 'optparse'
+
+options = {
+  mode: :interactive,
+  language: 'en-US',
+  interval: 2
+}
+
+OptionParser.new do |opts|
+  opts.banner = "Usage: grammar_agent [options]"
+  opts.separator ""
+  opts.separator "Grammar checking agent for Outlook emails"
+  opts.separator ""
+  opts.separator "Options:"
+  
+  opts.on("-m", "--mode MODE", [:interactive, :clipboard, :file], 
+          "Mode: interactive, clipboard, or file (default: interactive)") do |mode|
+    options[:mode] = mode
+  end
+  
+  opts.on("-f", "--file FILE", "Check grammar in a file") do |file|
+    options[:file] = file
+    options[:mode] = :file
+  end
+  
+  opts.on("-l", "--language LANG", "Language code (default: en-US)") do |lang|
+    options[:language] = lang
+  end
+  
+  opts.on("-i", "--interval SECONDS", Integer, 
+          "Clipboard monitoring interval in seconds (default: 2)") do |interval|
+    options[:interval] = interval
+  end
+  
+  opts.on("-h", "--help", "Show this help message") do
+    puts opts
+    exit
+  end
+  
+  opts.on("-v", "--version", "Show version") do
+    puts "Grammar Agent v#{GrammarAgent::VERSION}"
+    exit
+  end
+end.parse!
+
+agent = GrammarAgent::Agent.new(language: options[:language])
+
+case options[:mode]
+when :clipboard
+  agent.monitor_clipboard(interval: options[:interval])
+when :file
+  if options[:file]
+    agent.check_file(options[:file])
+  else
+    puts "Error: Please specify a file with -f or --file".red
+    exit 1
+  end
+when :interactive
+  agent.interactive_mode
+end

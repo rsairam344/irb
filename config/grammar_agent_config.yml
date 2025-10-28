@@ -1,0 +1,96 @@
+# Grammar Agent Configuration
+
+# Language settings
+language: en-US
+
+# Available languages:
+# en-US - English (US)
+# en-GB - English (UK)
+# de-DE - German
+# fr-FR - French
+# es-ES - Spanish
+# pt-BR - Portuguese (Brazil)
+# nl-NL - Dutch
+# it-IT - Italian
+# pl-PL - Polish
+# ru-RU - Russian
+
+# Clipboard monitoring settings
+clipboard:
+  # Interval in seconds between clipboard checks
+  interval: 2
+  
+  # Minimum text length to trigger checking
+  min_length: 10
+  
+  # Maximum text length to check (to avoid very large texts)
+  max_length: 50000
+
+# API settings
+api:
+  # LanguageTool API endpoint
+  endpoint: https://api.languagetoolplus.com/v2
+  
+  # Timeout in seconds
+  timeout: 30
+  
+  # Enable/disable specific rule categories
+  enabled_categories:
+    - grammar
+    - spelling
+    - style
+    - punctuation
+    - typography
+
+# Display settings
+display:
+  # Show colored output
+  colors: true
+  
+  # Maximum number of suggestions to show per issue
+  max_suggestions: 3
+  
+  # Show summary by category
+  show_summary: true
+  
+  # Show context around errors
+  show_context: true
+
+# Email detection heuristics
+email_detection:
+  # Minimum word count
+  min_words: 5
+  
+  # Check for common email greetings
+  check_greetings: true
+  
+  # Common greetings to look for
+  greetings:
+    - hi
+    - hello
+    - dear
+    - hey
+    - greetings
+    - good morning
+    - good afternoon
+    - good evening
+
+# Rule filtering
+rules:
+  # Ignore specific rule IDs (comma-separated)
+  ignore:
+    # Example: WHITESPACE_RULE,COMMA_PARENTHESIS_WHITESPACE
+    
+  # Only check specific rule IDs (leave empty to check all)
+  only: []
+
+# Output format
+output:
+  # Format: detailed, simple, json
+  format: detailed
+  
+  # Include rule IDs in output
+  show_rule_ids: false
+  
+  # Include issue types in output
+  show_issue_types: true
